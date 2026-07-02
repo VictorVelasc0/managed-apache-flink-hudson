@@ -1,0 +1,46 @@
+services:
+  taskmanager:
+    image: apache-flink
+    container_name: taskmanager
+    hostname: taskmanager
+    depends_on:
+      - jobmanager
+    command: ["taskmanager"]
+    scale: 1
+    env_file:
+      - ../.env
+    environment:
+      - |
+        FLINK_PROPERTIES=
+        jobmanager.rpc.address: jobmanager
+        taskmanager.memory.process.size: ${TASK_MANAGER_MEMORY:-2048m}
+        taskmanager.numberOfTaskSlots: 6
+        io.tmp.dirs: /opt/flink/tmp
+        classloader.resolve-order: child-first
+        classloader.check-leaked-classloader: false
+    volumes:
+      - ../jobs:/app/jobs
+
+
+
+  jobmanager:
+    image: apache-flink
+    container_name: jobmanager
+    hostname: jobmanager
+    ports:
+      - "8082:8082"
+    command: ["jobmanager"]
+    env_file:
+      - ../.env
+    environment:
+      - |
+        FLINK_PROPERTIES=
+        jobmanager.rpc.address: jobmanager
+        jobmanager.memory.process.size: ${JOB_MANAGER_MEMORY:-2048m}
+        rest.address: jobmanager
+        rest.port: 8082
+        io.tmp.dirs: /opt/flink/tmp
+        classloader.resolve-order: child-first
+        classloader.check-leaked-classloader: false
+    volumes:
+      - ../jobs:/app/jobs
