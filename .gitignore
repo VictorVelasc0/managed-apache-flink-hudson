@@ -1,0 +1,13 @@
+.DS_Store
+.env
+docker/.env
+__pycache__/
+compiled_jobs/
+.build/
+
+# Maven build output — JARs
+jobs/**/target/
+
+
+hudson_cdc_iceberg
+hudson_cdc_iceberg/**
