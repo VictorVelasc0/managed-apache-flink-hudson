@@ -1,0 +1,14 @@
+[
+  {
+    "PropertyGroupId": "ApplicationConfig",
+      "PropertyMap": {
+        "env": "dev",
+        "aws_region": "us-west-2",
+        "s3_lakehouse": "s3://hudson-lakehouse",
+        "glue_catalog": "glue_catalog",
+        "glue_database": "hudson",
+        "scan_startup_mode": "initial",
+        "postgres_slot_name": "flink_cdc_slot"
+      }
+  }
+]

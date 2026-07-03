@@ -1,0 +1,58 @@
+# Build artifacts and dependencies
+target/
+build/
+_build/
+dist/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.tox/
+
+# Version control
+.git/
+.gitignore
+.github/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Documentation
+README.md
+docs/
+*.md
+
+# Test files and coverage
+tests/
+test_*.py
+*_test.py
+coverage/
+.coverage
+htmlcov/
+
+# Python virtual environments
+venv/
+env/
+.venv/
+
+# Compiled Python
+*.pyc
+*.pyo
+*.pyd
+
+# Maven/Java artifacts (will be built locally)
+jars/
+pom.xml.bak
+
+# Environment files (will be loaded via env_file in docker-compose)
+.env
+.env.example
+
+# Temporary files
+*.tmp
+*.log
+.DS_Store
