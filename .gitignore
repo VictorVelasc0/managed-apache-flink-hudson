@@ -11,3 +11,5 @@ jobs/**/target/
 
 hudson_cdc_iceberg
 hudson_cdc_iceberg/**
+
+.github/
